@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: var(--font-inter), system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  img { max-width: 100%; height: auto; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* Firefox scrollbar */
+  * { scrollbar-width: thin; scrollbar-color: #d1d5db #f3f4f6; }
+  /* Webkit scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #f3f4f6; }
+  ::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+}
+
+/* ── Components ───────────────────────────── */
+@layer components {
+  /* Portal card */
+  .news-card {
+    @apply bg-white rounded-lg overflow-hidden border border-portal-border
+           transition-shadow duration-200 hover:shadow-md;
+  }
+
+  /* Categoria badge */
+  .category-badge {
+    @apply inline-block text-xs font-semibold uppercase tracking-wide
+           px-2 py-0.5 rounded text-white;
+  }
+
+  /* Botão primário */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-brand-orange text-white
+           font-semibold rounded-lg transition-colors hover:bg-brand-orange-dark
+           focus:outline-none focus:ring-2 focus:ring-brand-orange focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Botão secundário */
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-white text-gray-700
+           font-medium rounded-lg border border-gray-300 transition-colors
+           hover:bg-gray-50 focus:outline-none focus:ring-2
+           focus:ring-gray-300 focus:ring-offset-2;
+  }
+
+  /* Input do admin */
+  .admin-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-lg text-sm
+           focus:outline-none focus:ring-2 focus:ring-brand-orange focus:border-transparent
+           placeholder:text-gray-400 transition-shadow;
+  }
+
+  /* Admin label */
+  .admin-label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+
+  /* Seção editorial da home */
+  .section-title {
+    @apply text-lg font-bold text-gray-900 border-l-4 border-brand-orange pl-3 mb-4;
+  }
+
+  /* Ticker */
+  .ticker-wrapper {
+    @apply overflow-hidden whitespace-nowrap;
+  }
+  .ticker-track {
+    @apply inline-flex animate-ticker;
+  }
+
+  /* AO VIVO badge */
+  .live-badge {
+    @apply inline-flex items-center gap-1.5 bg-red-600 text-white text-xs
+           font-bold uppercase tracking-wider px-2.5 py-1 rounded;
+  }
+  .live-dot {
+    @apply w-2 h-2 bg-white rounded-full animate-blink;
+  }
+
+  /* Prose do artigo */
+  .article-content {
+    @apply font-serif text-[17px] leading-relaxed text-gray-800;
+  }
+  .article-content h2 {
+    @apply font-sans text-2xl font-bold text-gray-900 mt-8 mb-3 border-b border-gray-200 pb-2;
+  }
+  .article-content h3 {
+    @apply font-sans text-xl font-semibold text-gray-900 mt-6 mb-2;
+  }
+  .article-content p { @apply mb-5; }
+  .article-content a { @apply text-brand-orange underline hover:text-brand-orange-dark; }
+  .article-content ul { @apply list-disc pl-6 mb-5 space-y-1; }
+  .article-content ol { @apply list-decimal pl-6 mb-5 space-y-1; }
+  .article-content blockquote {
+    @apply border-l-4 border-brand-orange bg-orange-50 pl-4 py-2 italic my-6 text-gray-700;
+  }
+  .article-content img {
+    @apply w-full rounded-lg my-6 object-cover;
+  }
+  .article-content figure { @apply my-6; }
+  .article-content figcaption { @apply text-sm text-gray-500 text-center mt-2 italic; }
+}
+
+/* ── Utilities ────────────────────────────── */
+@layer utilities {
+  .line-clamp-1 { -webkit-line-clamp: 1; }
+  .line-clamp-2 { -webkit-line-clamp: 2; }
+  .line-clamp-3 { -webkit-line-clamp: 3; }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Garante que o iframe do player ocupe o espaço corretamente no Safari */
+  .player-wrapper {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    overflow: hidden;
+  }
+  .player-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+}
+
+/* ── Admin sidebar ────────────────────────── */
+.admin-nav-item {
+  @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium
+         text-gray-600 hover:bg-gray-100 hover:text-gray-900 transition-colors;
+}
+.admin-nav-item.active {
+  @apply bg-orange-50 text-brand-orange;
+}
+
+/* ── TipTap editor ───────────────────────── */
+.tiptap-editor .ProseMirror {
+  outline: none;
+  min-height: 400px;
+  padding: 1rem;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.tiptap-editor .ProseMirror h2 { font-size: 1.5rem; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+.tiptap-editor .ProseMirror h3 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+.tiptap-editor .ProseMirror p { margin-bottom: 1rem; }
+.tiptap-editor .ProseMirror ul { list-style: disc; padding-left: 1.5rem; margin-bottom: 1rem; }
+.tiptap-editor .ProseMirror ol { list-style: decimal; padding-left: 1.5rem; margin-bottom: 1rem; }
+.tiptap-editor .ProseMirror blockquote {
+  border-left: 4px solid #F97316; background: #fff7ed;
+  padding: 0.5rem 1rem; margin: 1rem 0; font-style: italic;
+}
+.tiptap-editor .ProseMirror a { color: #F97316; text-decoration: underline; }
+.tiptap-editor .ProseMirror img { max-width: 100%; border-radius: 8px; margin: 1rem 0; }
+.tiptap-editor .ProseMirror p.is-editor-empty:first-child::before {
+  color: #9ca3af; content: attr(data-placeholder); float: left; pointer-events: none; height: 0;
+}
